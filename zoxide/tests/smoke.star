@@ -45,7 +45,8 @@ expect.ok(r_add)
 # This is the ONLY assertion that proves the run is hermetic: if _ZO_DATA_DIR
 # were ignored, `add` and `query` would both fall through to the host's real
 # database and the round-trip below would still pass — while polluting it.
-expect.true(ocx.exists("db.zo"))
+# 0.11.0 renamed the database from binary `db.zo` to plain-text `db.txt`.
+expect.true(ocx.exists("db.zo") or ocx.exists("db.txt"))
 
 # The round-trip itself. `query <keyword>` (NOT `--list`) is used on purpose:
 # it exits 1 with "no match found" on an empty result, whereas `query --list`
